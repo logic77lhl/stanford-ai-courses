@@ -1,0 +1,23 @@
+name: minimal-tests
+
+# 课程地图数据 / 页面契约回归：纯离线，不抓取外部站点。
+on:
+  push:
+    paths:
+      - "tests/**"
+      - "data/**"
+      - "docs/**"
+      - "scripts/**"
+      - ".github/workflows/test.yml"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
