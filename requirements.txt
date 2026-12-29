@@ -2,4 +2,4 @@
 # and local verification helpers (Playwright screenshots).
 playwright>=1.40
 beautifulsoup4>=4.12
-requests>=2.31
+requests>=2.34.2
